@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 454 219">
+  <defs>
+    <linearGradient id="ivory" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".66" stop-color="#fff"/><stop offset="1" stop-color="#d0e8ff"/></linearGradient>
+    <linearGradient id="sun" x2=".1" y2="1"><stop stop-color="#ffac30"/><stop offset=".4" stop-color="#ff8421"/><stop offset="1" stop-color="#ff5013"/></linearGradient>
+    <path id="r" fill-rule="evenodd" d="M0 0H74L87 13V49L73 62H64L88 94H51L31 64H30V94H0V31L15 26H0ZM30 23V43H54L57 40V26L54 23Z"/>
+    <g id="rift">
+      <use xlink:href="#r"/><path d="M94 0H127V94H94ZM135 0H223V25H168V39H211L203 63H168V94H135ZM229 0H344L329 25H289V94H256V25H229Z"/>
+      <path d="M219 62L225 39H242ZM-9 49H-45L-9 41ZM-9 57V69H-36Z"/>
+    </g>
+    <g id="rush">
+      <use xlink:href="#r"/><path d="M94 0H124V66L128 70H145L149 66V0H179V78L163 94H110L94 78ZM200 0H275L266 24H220L217 27V33L221 36L261 43L273 55V79L258 94H181L190 70H239L242 67V61L239 58L198 51L186 39V14ZM280 0H311V34H337V0H368V63L354 68H368V94H337V59H311V94H280Z"/>
+      <path d="M376 38V22H403ZM376 55V45H416ZM-8 63H-37L-8 55Z"/>
+    </g>
+  </defs>
+  <g transform="translate(81 8) skewX(-13)">
+    <g fill="#071125" stroke="#071125" stroke-width="10" stroke-linejoin="round"><use xlink:href="#rift" y="4"/><use xlink:href="#rush" y="107"/></g>
+    <use xlink:href="#rift" fill="url(#ivory)"/>
+    <use xlink:href="#rush" y="103" fill="url(#sun)"/>
+  </g>
+</svg>

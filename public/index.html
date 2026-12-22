@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DUEL POV">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/art/duel-180.png">
+  <title>DUEL POV · AR Laser Tag &amp; Co-op Survival</title>
+  <link rel="icon" href="./art/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./game.css">
+  <link rel="stylesheet" href="./squad.css">
+  <link rel="stylesheet" href="./combat.css">
+  <link rel="preload" href="./fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="./vendor/cv.js"></script>
+  <script defer src="./vendor/aruco.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div id="home" data-view="signin">
+    <header class="topbar">
+      <span class="mini-brand"><img src="./art/mark.svg" width="25" height="25" alt="">DUEL POV</span>
+      <span class="online label" role="status"><span id="network">Connecting</span></span>
+      <div class="group">
+        <button class="square" data-icon="sound" id="sound" aria-label="Mute sound" title="Mute sound"></button>
+        <button class="square" data-icon="settings" id="settings" aria-label="Settings" title="Settings"></button>
+      </div>
+    </header>
+    <main>
+      <section id="signin" aria-label="Guest sign-in">
+        <div class="brand">
+          <h1>DUEL POV</h1>
+          <p>AR laser tag · Co-op · 1v1</p>
+        </div>
+        <div>
+          <form id="login">
+            <label class="label" for="name">Player name</label>
+            <div class="input-row">
+              <input id="name" autocomplete="nickname" maxlength="20" placeholder="Enter your name" spellcheck="false">
+              <button class="bare" type="button" id="roll" data-icon="die" aria-label="Random name" title="Random name"></button>
+            </div>
+            <button type="button" class="weapon-choice" id="chooseWeapon" aria-haspopup="dialog"></button>
+            <button class="action primary" id="play" disabled>Play as guest<i data-icon="right"></i></button>
+          </form>
+          <div class="share-row">
+            <button class="text-button" id="guide"><i data-icon="help"></i>How to play</button>
+            <button class="text-button" id="showPlayQr" aria-haspopup="dialog"><i data-icon="qr"></i>Scan to play</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="rooms" hidden>
+        <div class="new-room">
+          <h2>Choose a mode</h2>
+          <div class="modes" role="radiogroup" aria-label="Game mode">
+            <label><input type="radio" id="modeDuo" name="mode" value="duo" checked><span><b>AR laser tag</b>1v1 · Face to face</span></label>
+            <label><input type="radio" id="modeSolo" name="mode" value="solo"><span><b>Drone survival</b>Solo · Endless waves</span></label>
+            <label><input type="radio" id="modeCoop" name="mode" value="coop"><span><b>Drone co-op</b>Co-op · 2–8 players</span></label>
+            <label><input type="radio" id="modeZombies" name="mode" value="zombies"><span><b>Zombie survival</b>Co-op · 2–8 players</span></label>
+            <label><input type="radio" id="modeArena" name="mode" value="arena"><span><b>Remote duel</b>1v1 · From anywhere</span></label>
+            <label><input type="radio" id="modeTag" name="mode" value="tag"><span><b>Badge mode</b>1v1 · With badges</span></label>
+          </div>
+          <div class="room-actions">
+            <label id="sizePicker" hidden>
+              <i data-icon="team"></i>
+              <select id="maxPlayers" aria-label="Maximum players in this room">
+                <option value="2">2 players</option>
+                <option value="3">3 players</option>
+                <option value="4">4 players</option>
+                <option value="5">5 players</option>
+                <option value="6">6 players</option>
+                <option value="7">7 players</option>
+                <option value="8" selected>8 players</option>
+              </select>
+            </label>
+            <button class="action primary" id="create">Create room<i data-icon="plus"></i></button>
+          </div>
+        </div>
+        <div class="existing-room">
+          <div class="identity"><i data-icon="player"></i><strong id="me"></strong><button class="link" id="edit">Change name</button></div>
+          <button class="weapon-choice" aria-haspopup="dialog"></button>
+          <form id="join">
+            <label class="label" for="code">Join a room</label>
+            <div class="input-row"><input aria-label="Room code" id="code" placeholder="6-character code" autocomplete="off" autocapitalize="characters" maxlength="6" spellcheck="false" required>
+            <button class="join-button" type="submit">Join <i data-icon="right"></i></button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="lobby" hidden>
+        <div>
+          <button class="back" data-leave><i data-icon="back"></i>Leave room</button>
+          <h2 id="lobbyTitle">Match lobby</h2>
+          <div class="code-panel">
+            <div class="label">Room code</div>
+            <div class="row"><strong id="roomCode"></strong><button class="square" id="copy" aria-label="Copy room code" data-icon="copy"></button></div>
+            <div class="share-row">
+              <button class="link" id="invite"><i data-icon="link"></i>Copy invite link</button>
+              <button class="link" id="showQr" aria-haspopup="dialog"><i data-icon="qr"></i>Show QR</button>
+            </div>
+            <input readonly aria-label="Invitation link" id="manualCopy" hidden>
+          </div>
+          <p id="teamPanel" class="hint" role="status" hidden></p>
+        </div>
+        <div>
+          <div id="teamCount" hidden><span id="seatsUsed"></span><span id="readyCount"></span></div>
+          <div class="pilots" aria-label="Players in the room"></div>
+          <p id="duoPanel" hidden>Stand still in separate, safe spots. Keep everyone else out of view.</p>
+          <div id="badgePanel" hidden>
+            <canvas id="myBadge" aria-label="My tracking badge"></canvas>
+            <div><b id="badgeName"></b><p>Wear it flat at chest height. Keep the white border visible.</p></div>
+            <div class="badgeLinks"><a id="printBadges" class="link" target="_blank" rel="noopener">Print both badges</a>
+            <button class="link" id="badgeLink">Copy badge link</button></div>
+          </div>
+          <button class="primary action" id="setup">Set up game<i data-icon="right"></i></button>
+          <button class="primary action" id="startTeam" hidden>Start together<i data-icon="right"></i></button>
+          <p class="hint" id="lobbyHint">Share the code or invite link with a friend.</p>
+        </div>
+      </section>
+      <section id="safety" hidden>
+        <div>
+          <button class="back" data-back><i data-icon="back"></i>Back to lobby</button>
+          <h2>Safety check</h2>
+          <p>Play only in a safe, open area. Stay in one spot with space to turn your phone.</p>
+          <p>Never play while walking or driving. Keep clear of roads, stairs, fragile objects and other people.</p>
+        </div>
+        <div>
+          <label class="confirm"><input type="checkbox" id="safe">I’m standing still in a safe, open area.</label>
+          <label class="confirm" hidden><input type="checkbox" id="consent">I agree to play camera laser tag with this player. No bystanders are in view.</label>
+          <button class="action primary" id="continue" disabled>Continue<i data-icon="right"></i></button>
+        </div>
+      </section>
+      <section id="camera" hidden>
+        <div>
+          <button class="back" data-back><i data-icon="back"></i>Back to lobby</button>
+          <h2 id="viewTitle">Choose your view</h2>
+          <div id="duoInstructions" hidden>
+            <p>Allow your rear camera to track your partner’s shoulders and hips. Video and shirt color stay on your phone.</p>
+            <p>The game can’t tell people apart. Stop if anyone else comes into view.</p>
+          </div>
+          <div id="tagInstructions" hidden>
+            <p>Allow the rear camera to scan your partner’s badge and torso. Video stays on your phone.</p>
+            <p>Keep shoulders, hips and the entire badge in view. Hold your phone clear of your badge.</p>
+          </div>
+          <div id="remoteInstructions">
+            <p>Allow the rear camera for AR, or choose the virtual arena. Video stays on this phone.</p>
+            <p>Turn your phone to aim or swipe the Aim pad if motion is off. Use the arrows to dodge.</p>
+          </div>
+          <div id="soloInstructions" hidden>
+            <p>Drones attack from all sides. Stay in one spot. Turn your phone or swipe the Aim pad.</p>
+            <p>Use your rear camera for AR or choose a virtual arena. Video stays on this phone.</p>
+          </div>
+          <div id="teamInstructions" hidden>
+            <p id="teamGoal"></p>
+            <p>Choose the camera or virtual arena. Video stays on your device. Turn your phone or swipe the Aim pad.</p>
+          </div>
+        </div>
+        <div>
+          <p class="turn"><i data-icon="rotate"></i>Turn your phone sideways to play.</p>
+          <p id="laserInstructions">Tap <b>Aim</b> to zoom and <b>Fire</b> to shoot. Only a green lock scores. Tap the ammo count to <b>Reload</b>. Hold <b>Cover</b> to block shots.</p>
+          <p id="cameraHint" role="status" hidden></p>
+          <button class="action primary" id="useCamera">Enable camera<i data-icon="camera"></i></button>
+          <button class="action secondary" id="useArena">Use virtual arena</button>
+        </div>
+      </section>
+      <section id="ready" hidden>
+        <div>
+          <div class="preview"><video id="preview" muted autoplay playsinline></video><canvas id="testShield" hidden></canvas><i data-icon="focus"></i></div>
+          <p id="aimHint" role="status"></p>
+        </div>
+        <div>
+          <button class="back" id="changeView"><i data-icon="back"></i>Change view</button>
+          <h2 id="readyTitle">Ready check</h2>
+          <p id="readyHint"></p>
+          <button class="action primary" id="readyUp">I'm ready<i data-icon="check"></i></button>
+        </div>
+      </section>
+    </main>
+    <footer><span><i data-icon="shield"></i>Play only in a safe, open area.</span><span class="turn"><i data-icon="rotate"></i>Turn sideways for landscape play</span></footer>
+  </div>
+  <section id="game" aria-label="Duel" hidden>
+    <div id="arena"></div>
+    <video id="feed" muted autoplay playsinline hidden></video>
+    <canvas id="scene"></canvas>
+    <canvas id="zombieScene" hidden aria-hidden="true"></canvas>
+    <canvas id="tagScene" hidden></canvas>
+    <canvas id="emitter" aria-hidden="true"></canvas>
+    <div id="shade"></div>
+    <div id="wounds" aria-hidden="true"></div>
+    <div id="flash"></div>
+    <div id="touch"></div>
+    <div id="hud">
+      <div id="droneHud" hidden></div>
+      <div id="waveAlert" role="status" hidden></div>
+      <div class="hud-top">
+        <div class="stats">
+          <div class="health"><i data-icon="pulse"></i><strong id="hp">100</strong><div class="meter"><div id="life"></div></div></div>
+          <div class="score"><span id="round"></span><b id="score"></b><span id="wallet" hidden><b id="points">0</b> pts</span></div>
+          <div id="ally" hidden>
+            <div class="ally-label"><i data-icon="team"></i><b id="allyName"></b><span id="allyAction"></span><strong id="allyHp"></strong></div>
+            <div class="ally-meter"><div id="allyLife"></div></div>
+          </div>
+          <div id="low" class="label" hidden>Low health</div>
+        </div>
+        <span id="latency"><i data-icon="network"></i><small></small></span>
+        <button id="recenter" aria-label="Recalibrate aim" title="Face forward and tap to recalibrate"><i data-icon="focus"></i><span>Recalibrate</span></button>
+        <button class="square" id="fullscreen" data-icon="expand" aria-label="Enter fullscreen" hidden></button>
+        <button class="square" id="pause" data-icon="pause" aria-label="Pause and settings"></button>
+      </div>
+      <div id="squad" hidden></div>
+      <div id="enemy" hidden><div><b id="enemyName"></b><span id="enemyHp"></span></div><div class="enemy-bar"><div></div></div></div>
+      <div id="reticle"><span></span><span></span><span></span><span></span></div>
+      <div id="scan" hidden></div>
+      <div id="hitMark" role="status"></div>
+      <div id="rewardNotice" role="status" aria-live="polite"></div>
+      <div id="direction" hidden>➤</div>
+      <div id="feedback" role="status"></div>
+      <div id="downed" role="status" hidden>
+        <strong>You’re down</strong>
+        <span id="rescueHint"></span>
+        <div class="rescue-meter" hidden><div></div></div>
+      </div>
+      <div id="coverMessage" class="label" hidden></div>
+      <div id="controls">
+        <div class="move-pad">
+          <button class="hold" id="revive" hidden aria-label="Hold to revive teammate">
+            <i data-icon="pulse"></i><span id="reviveLabel">Hold to revive</span><span class="rescue-meter"><span></span></span>
+          </button>
+          <button class="hold" id="sight" aria-pressed="false"><i data-icon="focus"></i>Aim</button>
+          <button class="hold" id="cover"><i data-icon="cover"></i>Cover</button>
+          <div class="strafe">
+            <button id="left" class="hold" data-icon="left" aria-label="Strafe left"></button>
+            <button id="right" class="hold" data-icon="next" aria-label="Strafe right"></button>
+          </div>
+        </div>
+        <button class="hold" id="lookPad" aria-label="Aim pad. Swipe to turn the view." hidden>
+          <i data-icon="pan"></i><span>Aim</span>
+        </button>
+        <button id="grenade" hidden disabled aria-label="Throw pulse grenade">
+          <i data-icon="grenade"></i><b>Grenade</b>
+          <span id="grenadeLabel"></span><span id="grenadeMeter"></span>
+        </button>
+        <button id="reload" disabled aria-label="Reload">
+          <span class="ammo-count"><strong id="ammo">12</strong><span>/</span><span id="capacity">12</span></span>
+          <span class="reload-caption"><i data-icon="reload"></i><span id="reloadText">Reload</span></span>
+          <span id="reloadProgress" aria-hidden="true"></span>
+        </button>
+        <button class="hold" id="fire"><i data-icon="bolt"></i>Fire</button>
+      </div>
+    </div>
+    <div class="curtain" hidden id="counting"><div class="label"></div><strong></strong><p>Stay still · Swipe the Aim pad to aim</p></div>
+    <div class="curtain" hidden id="paused"><h2>Paused</h2><p></p><button class="action primary" id="resume">Resume</button>
+      <button class="text-button" data-leave>Leave room</button></div>
+    <div class="curtain" hidden id="tagRestore"><h2>Camera check</h2>
+      <p id="restoreHint">Allow camera access to resume laser tag with your opponent. Stay in a safe, open area.</p>
+      <button class="action primary" id="restoreCamera">Restore camera</button>
+      <button class="text-button" data-leave>Leave room</button>
+    </div>
+    <div class="curtain" hidden id="result">
+      <div class="results">
+        <div class="label step" id="endRound"></div>
+        <h2 id="outcome"></h2>
+        <div class="podium"><div><span class="label">Winner</span><b></b><strong></strong></div>
+        <div><span class="label">Eliminated</span><b></b><strong></strong></div></div>
+        <div id="squadResults" hidden></div>
+        <button class="action primary" id="again">Play again<i data-icon="right"></i></button>
+        <p id="againHint"></p>
+        <button class="text-button" data-leave>Leave room</button>
+      </div>
+    </div>
+  </section>
+  <dialog id="armory" aria-labelledby="armoryTitle">
+    <div class="row"><h2 id="armoryTitle">Choose a weapon</h2><button class="square" id="closeArmory" data-icon="close" aria-label="Close weapons"></button></div>
+    <div id="weapons"></div>
+  </dialog>
+  <dialog id="qrDialog" aria-labelledby="qrTitle" aria-describedby="qrCaption qrNote">
+    <div class="row"><h2 id="qrTitle">Scan to join</h2><button class="square" id="closeQr" data-icon="close" aria-label="Close QR code"></button></div>
+    <canvas id="roomQr" role="img" aria-label="Game link QR code"></canvas>
+    <strong id="qrCaption"></strong>
+    <p id="qrNote"></p>
+  </dialog>
+  <dialog id="modal" aria-labelledby="modalName">
+    <div class="row"><h2 id="modalName">Settings</h2><button class="square" data-icon="close" id="close" aria-label="Close"></button></div>
+    <div id="matchLive" hidden><span>Match in progress. You can still take damage.</span></div>
+    <div id="preferences">
+      <label>Sound effects<input id="volume" type="range" min="0" max="100" step="5"></label>
+      <label>Reduced flashing<input id="reduced" type="checkbox" role="switch"></label>
+      <label>Color-blind health bars<input id="contrast" type="checkbox" role="switch"></label>
+      <label>Vibration<input id="vibration" type="checkbox" role="switch"></label>
+      <label>Motion aiming<input id="motion" type="checkbox" role="switch"></label>
+      <label>Tilt down for cover<input id="tilt" type="checkbox" role="switch"></label>
+      <label id="cameraOption" hidden>Camera background<input id="cameraToggle" type="checkbox" role="switch"></label>
+      <p class="hint" id="motionHint">Turn your phone to aim. Turn motion off to use the Aim pad.</p>
+      <button class="action primary" id="done">Done</button>
+      <button class="text-button" id="quit" data-leave>Leave room</button>
+    </div>
+    <div id="how" hidden>
+      <p><b>01 &nbsp; Pair up</b>Choose AR Laser Tag for two phones. Create a room and tap Show QR for your friend to scan, or share the room code. Both players must agree to play and stand still in a safe, open area.</p>
+      <p><b>02 &nbsp; Confirm your partner</b>Hold the phone sideways. Frame their shoulders and hips with your rear camera. Check that the shield is on your partner before you tap Confirm &amp; ready. Video stays on your phone.</p>
+      <p><b>03 &nbsp; Play</b>Tap Aim to zoom. Tap or hold Fire to shoot anywhere. You need a clear shield and a green reticle to score. Hold Cover to block shots both ways. Stop if anyone else comes into view. If you lose the shield, center your partner again. Tracking resumes automatically.</p>
+      <p><b>04 &nbsp; Reload</b>Choose your weapon before playing. Each has its own damage, fire rate and magazine. Tap the ammo count above Fire to reload early, even in cover. Empty magazines reload automatically.</p>
+      <p><b>Co-op with 2–8 players</b>Choose Drone co-op or Zombie survival, set the room size and invite everyone with the same code, QR or link. A full room starts when everyone is ready. With open seats, the host can start once at least two people have joined and everyone is ready. Join before the countdown.</p>
+      <p><b>Matches with 3 or more players</b>Play continues when someone leaves, disconnects or opens settings. A dropped player has up to 60 seconds to reconnect. Leaving through Settings releases the seat immediately.</p>
+      <p><b>Watch your team</b>Orange warns of an incoming attack. Blue marks a threat to a teammate. Tap a downed teammate to select them. Release Cover and hold Revive for 2.5 seconds, or hold E on a keyboard. They return with 40 HP. Clearing a wave revives downed teammates who are online and heals survivors by up to 20 HP. The run ends when all connected players are down.</p>
+      <p><b>Points and grenades</b>Earn 100 points for a blaster kill and 25 for an assist in survival. Aim at a group and tap Grenade to spend 300 points, even on a miss. Each pulse deals up to 60 damage to nearby enemies. Grenade kills count toward your score without earning points. Points reset on a new run.</p>
+      <p><b>Playing solo?</b>Choose Drone survival. Follow the arrows. Hold Cover when a drone charges up in orange. Clear a wave to restore up to 20 HP. Each wave gets harder.</p>
+      <p><b>More room on iPhone</b>In Safari’s Page Menu, choose Hide Toolbar. It may be under More. To open without browser controls, use Share → Add to Home Screen, turn on Open as Web App if shown, then tap Add. Open DUEL POV from that icon.</p>
+      <p><b>Using badges?</b>Choose Badge mode. Print both badges from the lobby or show each on a spare screen. Wear yours flat at mid-torso with the white border visible.</p>
+      <p><b>Survival and remote aiming</b>Turn your phone to aim. Face forward and tap Recalibrate to set your center. When motion is off or unavailable, swipe the Aim pad in the direction you want to look. In Remote duel, use the dodge buttons to move your drone.</p>
+      <p class="hint">Use Space to fire, R to reload, C for cover, G for a grenade and F to recalibrate. With motion off, use the arrow keys to aim. A/D dodge in Remote duel.</p>
+      <button class="action primary" id="gotIt">Got it</button>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* World gestures are isolated from the thumb controls. */
+#hud #recenter {
+  position:absolute;top:50px;right:0;gap:6px;
+  height:42px;width:116px;border-radius:24px;
+  font:700 12px/1 var(--hud-type);background:rgb(10 13 15 / .74);
+  box-shadow:inset 0 0 0 1px #ffffff38;
+}
+#recenter i,#grenade i,#lookPad i {display:flex}
+#recenter svg {width:18px;height:18px}
+#hud #recenter.calibrated {background:#19260ff2;color:var(--accent)}
+#hud #lookPad,#hud #grenade {
+  position:absolute;bottom:calc(var(--lift) + var(--fire-size) * .08);
+  width:calc(var(--fire-size) * .84);height:calc(var(--fire-size) * .84);
+  background:rgb(10 13 15 / .74);border:1px solid #ffffff56;
+  flex-direction:column;gap:4px;font:700 12px/1 var(--hud-type);
+}
+#hud #lookPad {
+  left:calc(var(--thumb) + var(--fire-size) + 8px);
+  border:1px dashed #ffffff9e;cursor:grab;
+}
+#game:not(.solo-mode,.coop-mode) #lookPad {left:calc(var(--thumb) + 122px)}
+#hud #lookPad.pressed {cursor:grabbing;color:var(--accent);background:#182713cc;border-style:solid}
+/* Keep Cover anchored when a wider revive prompt appears above it. */
+#game.coop-mode .move-pad {align-items:flex-start}
+#lookPad svg {width:24px;height:24px}
+#hud #grenade {
+  right:calc(var(--thumb) + var(--fire-size) + 13px);
+  min-width:72px;border-radius:14px;gap:3px;overflow:hidden;
+  opacity:1;filter:none;color:#edf1f2;
+}
+#grenade svg {width:21px;height:21px}
+#grenade b {font-weight:700}
+#grenadeLabel {font:500 11px/1 var(--hud-mono);color:#d1d6d6}
+#grenadeMeter {height:4px;position:absolute;bottom:0;left:0;right:0;transform-origin:left;background:#c4f768;transition:transform .13s linear}
+#hud #grenade.charged:enabled {background:var(--accent);color:#11170d;box-shadow:0 2px 12px #0003}
+#grenade.charged:enabled #grenadeLabel {color:inherit}
+#hud #grenade:enabled:active {transform:scale(.95)}
+#wallet {color:#ffdb86;font-weight:500;white-space:nowrap;letter-spacing:0}
+#game.contrast #wallet {color:var(--rival)}
+#wallet b {font-weight:500}
+#rewardNotice {
+  position:absolute;left:50%;top:calc(50% + 32px);transform:translateX(-50%);opacity:0;
+  font:700 14px/1 var(--hud-type);border-radius:5px;padding:6px 9px;
+  color:#ffdf9c;background:#19170fe3;white-space:pre;text-shadow:none;
+}
+@container duel (orientation:landscape) and (max-height:340px) {
+  #hud #recenter {position:static;flex:none;width:99px;height:42px;font-size:11px;gap:4px}
+  #recenter svg {width:16px;height:16px}
+  #hud #grenade {min-width:65px;font-size:11px;gap:2px}
+  #grenade svg {width:17px;height:17px}
+  #grenadeLabel {font-size:10px}
+  #hud #lookPad {font-size:11px}
+  #lookPad svg {width:20px;height:20px}
+}
+@container duel (orientation:landscape) and (max-height:340px) and (max-width:680px) {
+  #game:not(.tag-mode) #latency small {display:none}
+  #game:not(.tag-mode) #latency {padding:0}
+  #game:not(.tag-mode) #hud #enemy {max-width:22cqw}
+}
+/* On short displays the rescue control belongs after both thumb targets.
+   Do not put it underneath the pad or shift a pressed control. */
+@container duel (orientation:landscape) and (max-height:426px) {
+  #game.coop-mode #revive {
+    position:absolute;bottom:0;left:calc(var(--fire-size) * 1.84 + 18px);
+  }
+  #game.coop-mode:has(#lookPad[hidden]) #revive {left:calc(100% + 10px)}
+}
+@container duel (orientation:landscape) and (max-height:295px) and (max-width:639px) {
+  #game.squad-play #recenter {width:73px}
+  #game.squad-play #recenter i {display:none}
+}
+@container duel (orientation:portrait) {
+  #hud #recenter {top:52px;width:100px;gap:3px;font-size:11px}
+  #game.squad-play #squad {right:calc(var(--right-edge) + 108px)}
+  #game.squad-play .move-pad {left:var(--thumb)}
+  #game.coop-mode:not(.squad-play) #ally {width:min(54cqw,235px)}
+  #hud #grenade {right:calc(var(--thumb) + var(--fire-size) + 8px)}
+  #game #hud #lookPad {left:calc(var(--thumb) + var(--fire-size) + 5px)}
+  #game:not(.solo-mode,.coop-mode) #hud #lookPad {left:calc(var(--thumb) + 113px)}
+}
+@container duel (orientation:portrait) and (max-width:500px) {
+  #hud {--thumb:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));--fire-size:clamp(68px,22cqw,86px)}
+  #hud #grenade {min-width:62px;font-size:11px;gap:2px}
+  #grenade svg {width:18px;height:18px}
+  #grenadeLabel {font-size:10px}
+  #game.squad-play .move-pad {left:var(--thumb)}
+}
+@container duel (max-width:620px) {
+  #game:is(.solo-mode,.coop-mode) .score {font-size:10px;gap:3px;letter-spacing:0}
+}

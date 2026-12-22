@@ -1,0 +1,15 @@
+{
+  "$schema":"https://openapi.vercel.sh/vercel.json",
+  "outputDirectory":"public",
+  "installCommand":"npm ci --omit=dev",
+  "buildCommand":"node scripts/assets.js",
+  "regions":["sin1"],
+  "functions":{"api/ws.js":{"maxDuration":300}},
+  "headers":[
+    {"source":"/(.*)","headers":[
+      {"key":"Permissions-Policy","value":"camera=(self), microphone=(), geolocation=()"},
+      {"key":"Referrer-Policy","value":"no-referrer"},
+      {"key":"X-Content-Type-Options","value":"nosniff"}
+    ]}
+  ]
+}

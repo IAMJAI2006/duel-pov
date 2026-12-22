@@ -1,0 +1,188 @@
+/* The roster leaves the middle clear for tracking. Only a downed, unclaimed
+   teammate needs a touch target. Other rows let drags reach the aim surface. */
+#squad {
+  --mate-height:36px;
+  position:absolute;
+  left:var(--left-edge);
+  top:calc(var(--top-edge) + 56px);
+  width:clamp(180px,29cqw,284px);
+  font:700 12px/1 var(--hud-type);
+  text-shadow:none;
+}
+#hud .squad-toggle {display:none}
+.mate-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
+#hud #squad [data-player] {
+  --hp-color:var(--team);
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:1fr 1fr;
+  gap:0 4px;
+  height:var(--mate-height);
+  padding:3px 7px 4px;
+  border-radius:5px;
+  background:rgb(6 14 18 / .68);
+  text-align:left;
+  overflow:hidden;
+  opacity:1;
+}
+#hud #squad [data-player]:disabled {pointer-events:none}
+.mate-name,.mate-action,.revive-name,#squadResults b {
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.mate-hp,.mate-kills {font:500 11px/1 var(--hud-mono);text-align:right}
+.mate-hp {color:var(--hp-color)}
+.mate-action {font:500 11px/1 Barlow,Arial,sans-serif;color:#e7edf0}
+.mate-kills {display:flex;align-items:center;justify-content:flex-end;gap:3px;color:#c2ced3;font-size:10px}
+.mate-kills svg {width:11px;height:11px}
+.mate-track {position:absolute;bottom:0;left:0;right:0;height:3px;background:#68787c62}
+.mate-track i {display:block;background:var(--hp-color);height:100%;transform-origin:left}
+#hud #squad :is(.low-health,.fallen) {--hp-color:#ffb292}
+#hud #squad .fallen {background:#2b1613ec}
+#squad .fallen .mate-action {color:var(--hp-color)}
+#hud #squad .receiving {--hp-color:#91eaff;background:#0c2936ec}
+#hud #squad .offline {--hp-color:#d2d6d6;color:#c4c9ca;background:#161d22d9}
+#ally.offline,#squad .offline .mate-action,#squadResults .offline {color:#c4c9ca}
+#hud #squad [data-player][aria-pressed=true] {
+  --hp-color:var(--accent);
+  background:#1a3017f2;
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+#game.squad-play #revive {width:116px}
+#game.squad-play #revive>i {display:none}
+.revive-name {font:700 14px/1.2 var(--hud-type);max-width:90%;color:#fff}
+#game.squad-play .stats {position:relative}
+#game.squad-play #low {position:absolute;right:0;top:8px;margin:0;font-size:10px;letter-spacing:0}
+#game.squad-play.critical .health .meter {margin-right:68px}
+#game.squad-play #feedback {left:34%;top:56%;font-size:22px}
+
+/* Individual results retain the same order while players vote to restart. */
+#squadResults {grid-area:players;font:700 14px/1.2 var(--hud-type)}
+.squad-heading,#squadResults li {display:flex;align-items:center;gap:6px}
+.squad-heading {
+  padding:0 1px 7px;justify-content:space-between;
+  font:500 11px/1.3 var(--hud-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+}
+#squadResults ol {margin:0;padding:0;list-style:none;border-block:1px solid var(--line)}
+#squadResults li {height:34px;min-width:0}
+#squadResults li+li {border-top:1px solid #ffffff16}
+#squadResults .self {color:var(--accent)}
+#squadResults :is(small,strong) {font:500 13px/1 var(--hud-mono)}
+#squadResults strong {margin-left:auto;font-size:15px}
+#squadResults small {font-size:10px;text-transform:uppercase}
+#squadResults i {color:var(--accent)}
+#squadResults svg {width:15px;height:15px}
+
+/* On short displays keep both thumbs in one horizontal band. */
+@container duel (orientation: landscape) and (max-height: 426px) {
+  #game.squad-play .move-pad {flex-direction:row-reverse;align-items:flex-end}
+  #game.squad-play #waveAlert {max-width:32cqw;text-align:center;white-space:normal;text-wrap:balance}
+  #game.squad-play #revive {width:106px}
+  #game.squad-play #downed {padding:8px 16px 11px;max-width:70%}
+  #game.squad-play #rescueHint {font-size:14px}
+}
+@container duel (orientation: landscape) and (max-width: 710px) {
+  #squad {width:min(31cqw,calc(34cqw - var(--left-edge)));--mate-height:34px}
+  #hud #squad [data-player] {padding-inline:4px;column-gap:2px}
+  .mate-list {column-gap:4px}
+  .mate-name {font-size:11px}
+  .mate-kills svg {width:10px;height:10px}
+  .mate-action {font-size:10px}
+  #game.squad-play #waveAlert {font-size:11px;padding:5px 7px}
+}
+@container duel (orientation: landscape) and (max-height: 340px) {
+  #squad {top:calc(var(--top-edge) + 46px);--mate-height:31px}
+  .mate-list {row-gap:3px}
+  #game.squad-play #revive {width:98px}
+  #game.squad-play #reviveLabel {font-size:11px}
+  .revive-name {font-size:13px}
+  #game.squad-play #low {display:none}
+  #game.squad-play.critical .health .meter {margin:0}
+  #game.squad-play #hud #coverMessage {max-width:30cqw;top:calc(50% + 31px)}
+  #game.squad-play #waveAlert {top:calc(var(--top-edge) + 40px)}
+}
+@container duel (orientation: landscape) and (max-height: 295px) {
+  #squad {
+    --tab-w:clamp(138px,26cqw,180px);
+    top:var(--top-edge);left:calc(50% - var(--tab-w) / 2);
+    width:var(--tab-w);z-index:2;
+  }
+  #hud .squad-toggle {
+    display:flex;align-items:center;justify-content:space-between;
+    width:100%;height:37px;gap:5px;padding:0 9px;
+    font-size:12px;color:var(--team);background:#081a21de;border-radius:7px;
+  }
+  #hud .squad-toggle svg {width:16px;height:16px}
+  #hud .squad-toggle span {margin-left:auto;color:white;font:500 11px/1 var(--hud-mono)}
+  #hud .squad-toggle.alert span {color:#ffbc9e}
+  #hud .squad-toggle::after {
+    content:"";width:6px;height:6px;margin:-3px 1px 0 3px;
+    border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);
+  }
+  #squad:not(.expanded) .mate-list {display:none}
+  #squad.expanded {top:calc(var(--top-edge) + 42px);left:var(--left-edge);width:min(268px,calc(34cqw - var(--left-edge)))}
+  #squad.expanded .squad-toggle {
+    position:absolute;top:-42px;width:var(--tab-w);
+    left:calc(50cqw - var(--left-edge) - var(--tab-w) / 2);
+  }
+  #squad.expanded .squad-toggle::after {transform:rotate(225deg);margin-top:4px}
+  #squad.expanded .mate-list {gap:1px 3px}
+  #hud #squad.expanded [data-player] {
+    height:clamp(19px,calc((100cqh - var(--top-edge) - var(--lift) - var(--fire-size) - 45px) / 4),32px);
+  }
+  #game.squad-play #downed {gap:3px;padding:6px 12px 9px}
+  #game.squad-play #downed strong {font-size:16px}
+  #game.squad-play #rescueHint {font-size:13px}
+}
+@container duel (orientation: landscape) and (max-height: 267px) {
+  #hud #squad.expanded [data-player] {grid-template-rows:1fr}
+  #squad.expanded :is(.mate-action,.mate-kills) {display:none}
+  #squad.expanded .offline .mate-hp {font-size:0}
+  #squad.expanded .offline .mate-hp::before {content:"Off";font-size:10px}
+  #squad.expanded .fallen:not(.receiving) .mate-hp:before {content:"+ ";font-size:12px}
+  #squad.expanded .receiving .mate-hp:before {content:"Aid ";font-size:10px}
+}
+
+@container duel (orientation: portrait) {
+  #squad {right:calc(var(--right-edge) + 51px);width:auto;top:calc(var(--top-edge) + 65px)}
+  #game.squad-play #waveAlert {top:calc(var(--top-edge) + 234px);font-size:11px;padding:6px 9px}
+  #game.squad-play #feedback {left:var(--left-edge);top:46%}
+  #game.squad-play .move-pad {left:max(12px,calc(var(--thumb) - 14px))}
+  #game.squad-play #downed {max-width:95%}
+}
+@container duel (orientation: portrait) and (max-width: 364px) {
+  #game.squad-play #low {font-size:0}
+  #game.squad-play #low:after {content:"LOW";font:500 11px/1 var(--hud-mono)}
+  #game.squad-play.critical .health .meter {margin-right:31px}
+}
+@container duel (orientation: portrait) and (max-height: 630px) {
+  #squad {--mate-height:32px}
+  #game.squad-play #waveAlert {top:calc(var(--top-edge) + 210px)}
+  #game.squad-play #feedback {top:50%}
+}
+
+/* A single view, including replay and exit, even with Safari toolbars. */
+@container duel (orientation: landscape) and (max-height: 600px) {
+  .squad-play .results {
+    display:grid;width:min(100%,760px);grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+    grid-template-areas:"players round" "players title" "players again" "players hint" "players exit";
+    align-items:center;column-gap:clamp(15px,4cqw,36px);
+  }
+  .squad-play #endRound {grid-area:round;font-size:11px;line-height:1.25}
+  .squad-play #outcome {grid-area:title;margin:7px 0 12px;font-size:clamp(18px,3.2cqw,24px)}
+  .squad-play #again {grid-area:again;margin:0;min-height:44px;padding:8px 14px;font-size:15px}
+  .squad-play #againHint {grid-area:hint;margin-top:8px;font-size:14px}
+  .squad-play .results .text-button {grid-area:exit;margin:0}
+  #squadResults ol {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  #squadResults li {height:40px}
+  #squadResults li:nth-child(2) {border:0}
+}
+@container duel (orientation: landscape) and (max-height: 278px) {
+  .squad-play #outcome {margin:2px 0 6px;font-size:18px}
+  .squad-play #againHint {font-size:12px;line-height:1.2;margin-top:5px}
+  #squadResults li {height:31px;font-size:13px}
+  #squadResults ol {column-gap:10px}
+}

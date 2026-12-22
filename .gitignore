@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+node_modules/
+public/fonts/
+public/vendor/
+*.log
+.DS_Store
+*.pem
+*.key
+test-results/
+
+dist/
+
+.vercel/
+.wrangler/
+.dev.vars*
+# Unused recording from the first rendering prototype
+docs/pistol-preview.mp4

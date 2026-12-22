@@ -1,0 +1,10 @@
+/dist/
+/game/
+/worker/index.js
+/site.tar.gz
+/.openai/
+/.wrangler/
+/node_modules/
+.env*
+.dev.vars*
+.DS_Store
