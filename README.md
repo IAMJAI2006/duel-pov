@@ -1,4 +1,27 @@
-# DUEL POV
+# Motion Arcade
+
+**[Open Motion Arcade ↗](https://iamjai2006.github.io/duel-pov/)** · Aim with your phone or step into a virtual boxing ring. Both games run in your browser with no installation. Each opens its own session, so share the invite from the game you choose.
+
+| Play | What you need | Start a round |
+| --- | --- | --- |
+| **[DUEL POV](https://rift-rush-ar.vercel.app/)** | Two phones for AR Laser Tag | Play as guests, create a room and share the code. Hold each phone sideways, allow the rear camera and frame your partner. Playing solo? Try **Drone survival**. [Game guide](docs/guide.md) |
+| **[Paper Boxing](https://paper-boxing.vercel.app/)** by [mehmetdedeler](https://github.com/mehmetdedeler/paper-boxing) | Two computers with webcams | Choose **Create fight**, complete the camera check and send your friend the link. Try **Copy me** while you wait, then both select **I am ready**. [Controls and keyboard mode](https://github.com/mehmetdedeler/paper-boxing#play) |
+
+## Why movement feels real
+
+In **DUEL POV**, a small turn of your phone can move the reticle off the shield. The shield follows your partner’s shoulders and hips, so turning sideways makes it a narrower target. In **Paper Boxing**, keep your face, shoulders and waist in view. Watch your fighter mirror your arms. Raise your hands to guard, then lean back and see how a glove that was within reach falls short.
+
+## Where GPT-6.3 Astra fits
+
+[GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) can follow **motion and sound together** in a recording. In a DUEL POV replay, you can ask whether the warning growl starts as the robot raises its arm, early enough to take cover. The [replay walkthrough](#reviewing-hit-timing-with-gpt-63-astra) shows which frames to check and how to review a clip with audio.
+
+The [Paper Boxing development notes](https://github.com/mehmetdedeler/paper-boxing#work-on-it) credit Codex with GPT-6.3 Astra for the arena and animations, and Astra for Blender scripts that build details such as gloves and clothing. During a match, each game uses its own tracking code to read your movement and its own rules to decide which hits count.
+
+GitHub Pages serves the [arcade launcher](docs/index.html) from `/docs` on `main`. This repository also contains the DUEL POV game and server. For Paper Boxing, see [the original project](https://github.com/mehmetdedeler/paper-boxing).
+
+---
+
+## DUEL POV guide
 
 **Two phones, one room code, no printed targets.** DUEL POV is a landscape mobile web game. In AR Laser Tag, the rear camera finds your consenting partner’s shoulders and hips and draws a virtual shield on their torso. Turn the phone to line up a shot. If your partner leaves the frame, the shield disappears and the shot misses.
 
@@ -8,7 +31,7 @@
 
 *The badge-free mode running against a simulated camera feed. The test uses the same pose model, shield projection and multiplayer server as a match.*
 
-## Try it with a friend
+### Try it with a friend
 
 1. Stand still in separate, safe spots with a clear view of each other. Use an open area away from roads, stairs, fragile objects and bystanders. Never play while walking or driving. Stop if anyone else enters.
 2. Open either link on both phones. Choose **Play as guest**. One player selects **AR Laser Tag → Create room → Show QR**. The other scans it or enters the six-character code.
@@ -17,11 +40,11 @@
 
 For remote play, choose **Remote duel** or team up in **Drone co-op** or **Zombie survival**. Both team modes support 2–8 players. **Drone survival** is playable solo. All modes need a network connection.
 
-## How we built the AR
+### How we built the AR
 
 We started with a virtual target and a shared health counter. The harder design question was how to turn a moving camera image into a fair target. We built two ways to place game objects in the camera view.
 
-### A shield that moves with your partner
+#### A shield that moves with your partner
 
 | Step | What happens on the phone | Why it matters |
 | --- | --- | --- |
@@ -34,13 +57,13 @@ We started with a virtual target and a shared health counter. The harder design 
 
 Camera frames, pose landmarks, shirt-color samples and masks stay on the phone. The tracker cannot identify a person or measure the depth of a wall. Occlusion checks are estimates, and a modified client could invent observations. Use **Cover** for reliable in-game protection. [Badge mode](docs/guide.md#optional-badge-mode) adds a room-specific marker for players who want one.
 
-### Enemies that stay in a direction
+#### Enemies that stay in a direction
 
 In survival, the [server](server/waves.js) places each enemy at a horizontal and vertical angle. [Phone motion](public/js/camera.js) supplies the player’s viewing direction. [The renderer](public/js/swarm.js) subtracts the two angles and smooths updates between server messages.
 
 If a drone is 20° to your right, turning the phone 20° right brings it to the center. The blaster stays in your view. **Recalibrate** resets your forward direction. Friends share enemy positions relative to their own starting direction, so they can play from different rooms. The game does not build a shared 3D map. A touch Aim pad and virtual arena let you play without motion sensors or camera access.
 
-## Reviewing hit timing with GPT-6.3 Astra
+### Reviewing hit timing with GPT-6.3 Astra
 
 The [GPT-6.3 Astra feature](https://openai.com/index/introducing-gpt-6-3-astra/) most relevant to this game is its ability to interpret **motion and sound together over time**. A useful question for reviewing AR gameplay is whether a player gets a warning early enough to react, and whether the sound and screen feedback agree about when contact happened.
 
@@ -59,13 +82,13 @@ To try this with Astra, record a virtual arena round with game audio and ask the
 
 **This is a review workflow.** During play, MediaPipe runs locally and the server resolves hits. The game makes no Astra API calls, needs no OpenAI key and never streams a player’s camera to an AI service.
 
-## Multiplayer and hosting
+### Multiplayer and hosting
 
 The [ChatGPT Sites Cloudflare Worker](sites/worker/relay.js) serves the client and relays WebSockets to the same [Vercel endpoint](api/ws.js) used by the original site. Both links can join one room. The [hosted server](server/cloud.js) shares state through PostgreSQL. The local server keeps rooms in memory.
 
 In co-op runs that start with at least three players, a guest or host can leave without stopping the wave. The remaining players keep their points and can keep playing down to one survivor. A dropped player has up to 60 seconds to reconnect. [The cross-site test](tests/sites-relay.js) checks eight players across the two domains, including scoring after the host leaves.
 
-## Run locally
+### Run locally
 
 Install Node.js 22.13 or newer and npm. No database or API key is required for local play.
 

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="Two camera-controlled games, one arcade. Play DUEL POV on your phone or Paper Boxing with a webcam.">
+  <title>Motion Arcade · DUEL POV &amp; Paper Boxing</title>
+  <link rel="icon" href="arcade/mark.svg">
+  <link rel="stylesheet" href="arcade/main.css">
+  <script defer src="arcade/app.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6.5 5 0 0 1 13 0v1M16 5a3.4 3.4 0 0 1 0 6.5M18 15q4 1 4 5"/></symbol>
+  <symbol id="profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z" fill="currentColor"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="desktop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.75"/><path d="M9 9a3 3 0 1 1 4.6 2.6q-1.6.8-1.6 2.5M12 17v.1"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M2 8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+</svg>
+<header><div class="wrap">
+  <div class="brand"><img src="arcade/mark.svg" width="44" height="34" alt="">Motion Arcade</div>
+  <nav aria-label="Arcade">
+    <button data-dialog="shareBox" aria-label="Share arcade"><svg><use href="#share"/></svg><span>Share</span></button>
+    <button data-dialog="account" class="guest"><svg><use href="#profile"/></svg><span id="player">Guest</span><svg class="caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Choose your game<span>.</span></h1>
+    <p id="intro">Use your camera to play. No download needed.</p>
+  </div>
+  <div class="games">
+    <article>
+      <a class="cover" href="https://rift-rush-ar.vercel.app/" aria-label="Launch DUEL POV">
+        <img src="arcade/duel.jpg" alt="" fetchpriority="high">
+        <span class="tag"><svg><use href="#people"/></svg>1–8 players</span>
+        <h2>DUEL POV</h2>
+      </a>
+      <div class="content">
+        <div class="meta"><svg><use href="#phone"/></svg>Phone camera<i></i>AR laser tag</div>
+        <p>Aim with your phone. Duel a friend or squad up against waves of drones and zombies.</p>
+        <div class="actions">
+          <a href="https://rift-rush-ar.vercel.app/" class="primary" aria-label="Play DUEL POV"><svg><use href="#play"/></svg>Play now</a>
+          <button data-dialog="duelHelp" aria-label="How to play DUEL POV"><svg><use href="#help"/></svg>How to play</button>
+        </div>
+      </div>
+    </article>
+    <article class="boxing">
+      <a class="cover" href="https://paper-boxing.vercel.app/" aria-label="Launch Paper Boxing">
+        <img src="arcade/boxing.jpg" alt="" fetchpriority="high">
+        <span class="tag"><svg><use href="#people"/></svg>2 players</span>
+        <h2>Paper Boxing</h2>
+      </a>
+      <div class="content">
+        <div class="meta"><svg><use href="#desktop"/></svg>Computer webcam<i></i>Motion boxing</div>
+        <p>Step into the ring with a friend. Your fighter follows your punches, blocks and dodges.</p>
+        <div class="actions">
+          <a href="https://paper-boxing.vercel.app/" class="primary" aria-label="Play Paper Boxing"><svg><use href="#play"/></svg>Play now</a>
+          <button data-dialog="boxHelp" aria-label="How to play Paper Boxing"><svg><use href="#help"/></svg>How to play</button>
+        </div>
+      </div>
+    </article>
+  </div>
+  <footer><span><svg><use href="#camera"/></svg>Each game asks for camera access when you play.</span>
+  <a href="https://github.com/IAMJAI2006/duel-pov">About the games <span aria-hidden="true">↗</span></a></footer>
+</main>
+<dialog id="duelHelp" aria-labelledby="duelTitle">
+  <h2 id="duelTitle">DUEL POV</h2>
+  <ol><li>Use two phones in landscape. Stay still in a safe, open area away from roads, stairs, breakables and bystanders.</li>
+  <li>Tap <b>Play as guest</b>, choose <b>AR Laser Tag</b> and create a room. Share the room QR or code with your partner.</li>
+  <li>Allow the rear camera and center the shield on your consenting partner. Both tap <b>Confirm &amp; ready</b>. Aim at the shield and tap <b>Fire</b>.</li></ol>
+  <p>Playing alone? Try Drone survival. For groups of up to eight, pick Drone co-op or Zombie survival.</p>
+  <a class="primary" href="https://rift-rush-ar.vercel.app/">Play DUEL POV</a>
+</dialog>
+<dialog id="boxHelp" class="boxing" aria-labelledby="boxTitle">
+  <h2 id="boxTitle">Paper Boxing</h2>
+  <ol><li>Each player needs a computer with a webcam. Leave room to move your arms safely. Keep your face, shoulders and waist in frame.</li>
+  <li>Enter a name, select <b>Create fight</b> and finish the camera check. Send your friend the fight link.</li>
+  <li>Try <b>Copy me</b> to see your fighter mirror your arms. Both choose <b>I am ready</b>. Shadowbox in your own space and raise your gloves to guard.</li></ol>
+  <p>Created by <a href="https://github.com/mehmetdedeler/paper-boxing">mehmetdedeler</a>. You can also <a href="https://paper-boxing.vercel.app/?input=keyboard">play with keys</a>.</p>
+  <a class="primary" href="https://paper-boxing.vercel.app/">Play Paper Boxing</a>
+</dialog>
+<dialog id="account" aria-labelledby="guestTitle">
+  <h2 id="guestTitle">Guest profile</h2>
+  <p>Choose a name for this arcade on this device. Each game has its own sign-in and room invites.</p>
+  <form id="guestForm">
+    <label for="name">Display name</label>
+    <input id="name" placeholder="Guest" maxlength="20" autocomplete="nickname">
+    <button class="primary">Save profile</button>
+    <button type="button" id="reset">Continue as Guest</button>
+  </form>
+</dialog>
+<dialog id="shareBox" aria-labelledby="shareTitle">
+  <h2 id="shareTitle">Share the arcade</h2>
+  <p>Scan to open both games. To join the same match, share a room invite inside the game.</p>
+  <img src="arcade/qr.svg" width="202" height="202" alt="Motion Arcade QR code">
+  <input readonly id="link" aria-label="Arcade link" value="https://iamjai2006.github.io/duel-pov/">
+  <button id="copy" class="primary">Copy link</button>
+  <span id="status" role="status"></span>
+</dialog>
+</body>
+</html>
